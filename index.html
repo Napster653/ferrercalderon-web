@@ -25,7 +25,7 @@
     <a href="#soluciones">Soluciones</a>
     <a href="#tecnologia">Tecnología</a>
     <a href="#metodo">Método</a>
-    <a class="boton" href="#contacto">Contacto</a>
+    <a class="boton" href="#contacto">Ponte en contacto</a>
   </nav>
 </header>
 
@@ -60,7 +60,7 @@
       </div>
       <div>
         <p>Digitalización y gestión de procesos para empresas: software a medida, aplicaciones internas y externas, automatización e integración de datos.</p>
-        <a class="boton" href="#contacto">Solicitar una valoración</a>
+        <a class="boton" href="#contacto">Cuenta tu caso</a>
       </div>
     </div>
 
@@ -230,14 +230,22 @@
   </section>
 
   <section class="contacto" id="contacto">
-    <div>
-      <h2>Contacto</h2>
-      <p>Para una primera valoración basta con describir el proceso, cuántas personas lo utilizan y con qué herramientas se lleva hoy.</p>
-      <a class="correo" href="mailto:pablo@ferrercalderon.es?subject=Solicitud%20de%20valoraci%C3%B3n">pablo@ferrercalderon.es</a>
+    <div class="llamada">
+      <h2>¿Qué tarea te gustaría no volver a hacer a mano?</h2>
+      <p>Cuéntalo en un par de líneas, sin tecnicismos. Con eso basta para saber si tiene solución y por dónde empezar.</p>
+      <div class="acciones">
+        <a class="boton grande" href="mailto:pablo@ferrercalderon.es?subject=Quiero%20dejar%20de%20hacer%20esto%20a%20mano&amp;body=Qu%C3%A9%20se%20hace%20ahora%3A%0A%0ACu%C3%A1ntas%20personas%20participan%3A%0A%0ACon%20qu%C3%A9%20herramientas%3A%0A">Escribe ahora</a>
+        <button type="button" class="copiar" id="copiar" data-correo="pablo@ferrercalderon.es"><span>pablo@ferrercalderon.es</span><b aria-live="polite">Copiar</b></button>
+      </div>
     </div>
-    <div class="persona">
-      <h3>Pablo Ferrer</h3>
-      <p>Desarrollador de software. La misma persona que analiza el proceso es quien lo desarrolla y quien responde después.</p>
+    <div class="despues">
+      <h3>Qué pasa después</h3>
+      <ol>
+        <li><b>Una conversación</b>para entender cómo se trabaja hoy y qué da más problemas.</li>
+        <li><b>Una propuesta por módulos</b>con precio cerrado y lo que incluye cada uno.</li>
+        <li><b>La decisión es tuya</b>y se puede empezar solo por el primero.</li>
+      </ol>
+      <p class="persona">Al otro lado está Pablo Ferrer: la misma persona que analiza el proceso lo desarrolla y responde después.</p>
     </div>
   </section>
 </main>
@@ -362,6 +370,21 @@
     addEventListener('hashchange', deEnlace);
     deEnlace();
   })();
+</script>
+
+<script>
+  // Copiar el correo, para quien no tenga un programa de correo configurado.
+  document.getElementById('copiar').addEventListener('click', async (e) => {
+    const boton = e.currentTarget, aviso = boton.querySelector('b');
+    try {
+      await navigator.clipboard.writeText(boton.dataset.correo);
+      aviso.textContent = 'Copiado';
+    } catch {
+      getSelection().selectAllChildren(boton.querySelector('span'));
+      aviso.textContent = 'Seleccionado';
+    }
+    setTimeout(() => { aviso.textContent = 'Copiar'; }, 2500);
+  });
 </script>
 </body>
 </html>

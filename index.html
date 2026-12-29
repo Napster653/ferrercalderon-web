@@ -110,37 +110,98 @@
   </section>
 
   <section class="soluciones" id="soluciones">
-    <h2>Soluciones</h2>
-    <div class="casos">
-      <article>
-        <h3>Inventario y trazabilidad</h3>
-        <p>Existencias, lotes, caducidades y ubicaciones. Cada movimiento queda registrado con fecha y usuario, y hay aviso antes de que algo caduque.</p>
-        <ol class="muestra ruta" aria-label="Ejemplo: recorrido de un lote">
-          <li><b>Recepción</b><span>12 ene, 09:10</span></li><li><b>Cámara 1</b><span>12 ene, 09:24</span></li><li><b>Cámara 2</b><span>15 ene, 11:32</span></li><li><b>Laboratorio</b><span>20 ene, 10:05</span></li>
-        </ol>
+    <h2>Soluciones para cada perfil</h2>
+    <div class="perfiles" id="perfiles">
+      <article class="perfil abierto">
+        <button type="button" class="pestana" id="p-direccion" aria-expanded="true" aria-controls="direccion">Dirección y gestión</button>
+        <div class="panel" id="direccion" role="region" aria-labelledby="p-direccion">
+          <div class="explica">
+            <h3>Ver cómo va todo sin tener que preguntar</h3>
+            <p>La información de cada equipo reunida en un panel que se actualiza solo.</p>
+            <ul><li>Paneles de control e indicadores</li><li>Estado de proyectos y plazos</li><li>Tareas y carga de trabajo por persona</li><li>Procedimientos a mano para todo el equipo</li></ul>
+          </div>
+          <div class="pantalla" role="img" aria-label="Ejemplo de panel de dirección con proyectos, avance y tareas por persona">
+            <div class="cifras"><div><b>12</b>Proyectos activos</div><div><b>9</b>En plazo</div><div class="mal"><b>2</b>Con retraso</div><div><b>1</b>Sin empezar</div></div>
+            <div class="dos">
+              <table><tr><th>Proyecto</th><th class="op">Responsable</th><th>Avance</th><th>Estado</th></tr>
+                <tr><td>Ampliación de almacén</td><td class="op">Luis Ortega</td><td><i class="barra " style="--v:80%"></i></td><td><mark class="hecha">En plazo</mark></td></tr>
+                <tr><td>Auditoría anual</td><td class="op">Marta Vidal</td><td><i class="barra roja" style="--v:45%"></i></td><td><mark class="tarde">Con retraso</mark></td></tr>
+                <tr><td>Línea de envasado</td><td class="op">Eva Ramos</td><td><i class="barra " style="--v:60%"></i></td><td><mark class="hecha">En plazo</mark></td></tr>
+                <tr><td>Plan de formación</td><td class="op">Raúl Soto</td><td><i class="barra " style="--v:0%"></i></td><td><mark class="nueva">Sin empezar</mark></td></tr>
+              </table>
+              <div class="carga"><b>Tareas abiertas por persona</b><p>Marta Vidal <span>9</span><i class="barra " style="--v:90%"></i></p><p>Luis Ortega <span>6</span><i class="barra " style="--v:60%"></i></p><p>Eva Ramos <span>4</span><i class="barra " style="--v:40%"></i></p><p>Raúl Soto <span>3</span><i class="barra " style="--v:30%"></i></p></div>
+            </div>
+          </div>
+        </div>
       </article>
-      <article>
-        <h3>Solicitudes y aprobaciones</h3>
-        <p>Gastos, compras o permisos con su justificante. Lo pendiente está en un único listado y quien solicita sabe en qué estado está.</p>
-        <ul class="muestra estados" aria-label="Ejemplo: listado de solicitudes">
-          <li>Taxi <span>18,40 €</span><mark class="hecha">Aprobada</mark></li><li>Material de oficina <span>96,00 €</span><mark class="curso">En revisión</mark></li><li>Billete de tren <span>42,75 €</span><mark class="nueva">Pagada</mark></li>
-        </ul>
+      <article class="perfil">
+        <button type="button" class="pestana" id="p-almacen" aria-expanded="false" aria-controls="almacen">Almacén e inventario</button>
+        <div class="panel" id="almacen" role="region" aria-labelledby="p-almacen">
+          <div class="explica">
+            <h3>Saber qué hay, dónde está y qué falta</h3>
+            <p>Existencias al día, con avisos antes de que algo se agote o caduque.</p>
+            <ul><li>Gestión de almacén y ubicaciones</li><li>Entradas, salidas y recuentos</li><li>Control de lotes y caducidades</li><li>Avisos de stock bajo</li></ul>
+          </div>
+          <div class="pantalla" role="img" aria-label="Ejemplo de inventario con ubicación, lote, caducidad, existencias y avisos">
+            <div class="filtros"><span>Ubicación: todas</span><span>Stock bajo: 1</span><span>Caducan en 30 días: 1</span><em>Registrar entrada</em></div>
+            <table><tr><th>Material</th><th class="op">Ubicación</th><th class="op">Lote</th><th class="op">Caduca</th><th>Existencias</th><th>Aviso</th></tr>
+              <tr><td>Guantes de nitrilo</td><td class="op">Estante A-03</td><td class="op">L2291</td><td class="op">nov 2028</td><td>420 <i class="barra " style="--v:84%"></i></td><td><mark class="hecha">Correcto</mark></td></tr>
+              <tr><td>Reactivo B</td><td class="op">Cámara 1</td><td class="op">L1187</td><td class="op">18 ene 2027</td><td>36 <i class="barra " style="--v:55%"></i></td><td><mark class="aviso">Caduca pronto</mark></td></tr>
+              <tr><td>Etiquetas térmicas</td><td class="op">Estante B-12</td><td class="op">L0875</td><td class="op">Sin caducidad</td><td>8 <i class="barra roja" style="--v:12%"></i></td><td><mark class="tarde">Stock bajo</mark></td></tr>
+              <tr><td>Cajas de envío</td><td class="op">Estante C-01</td><td class="op">L0912</td><td class="op">Sin caducidad</td><td>310 <i class="barra " style="--v:70%"></i></td><td><mark class="hecha">Correcto</mark></td></tr>
+              <tr><td>Film protector</td><td class="op">Estante C-04</td><td class="op">L0940</td><td class="op">Sin caducidad</td><td>64 <i class="barra " style="--v:62%"></i></td><td><mark class="hecha">Correcto</mark></td></tr>
+            </table>
+          </div>
+        </div>
       </article>
-      <article>
-        <h3>Documentos a partir de plantillas</h3>
-        <p>Hojas, informes y formularios compuestos con bloques reutilizables. Cada bloque tiene versiones y los documentos ya emitidos no cambian.</p>
-        <ul class="muestra bloques" aria-label="Ejemplo: bloques de un documento">
-          <li>Datos generales <span>versión 3</span></li><li>Mediciones <span>versión 1</span></li><li>Conformidad y firma <span>versión 2</span></li>
-        </ul>
+      <article class="perfil">
+        <button type="button" class="pestana" id="p-calidad" aria-expanded="false" aria-controls="calidad">Calidad y trazabilidad</button>
+        <div class="panel" id="calidad" role="region" aria-labelledby="p-calidad">
+          <div class="explica">
+            <h3>Responder qué pasó, cuándo y quién lo hizo</h3>
+            <p>Cada movimiento y cada cambio quedan registrados, listos para una revisión.</p>
+            <ul><li>Recorrido completo de cada lote</li><li>Registro de cambios por usuario</li><li>Gestión de incidencias</li><li>Exportación para auditorías</li></ul>
+          </div>
+          <div class="pantalla" role="img" aria-label="Ejemplo de recorrido de un lote y su registro de cambios">
+            <div class="cabeza"><b>Lote L1042</b>Reactivo A, 40 unidades <mark class="nueva">Entregado</mark></div>
+            <ol class="ruta"><li><b>Recepción</b><span>12 ene, 09:10</span></li><li><b>Cámara 1</b><span>12 ene, 09:24</span></li><li><b>Cámara 2</b><span>15 ene, 11:32</span></li><li><b>Laboratorio</b><span>20 ene, 10:05</span></li></ol>
+            <table><tr><th>Fecha</th><th>Usuario</th><th class="op">Campo</th><th>Cambio</th></tr>
+              <tr><td>20 ene, 10:05</td><td>Eva Ramos</td><td class="op">Estado</td><td>Disponible → Entregado</td></tr>
+              <tr><td>15 ene, 11:32</td><td>Luis Ortega</td><td class="op">Ubicación</td><td>Cámara 1 → Cámara 2</td></tr>
+              <tr><td>12 ene, 09:24</td><td>Luis Ortega</td><td class="op">Ubicación</td><td>Recepción → Cámara 1</td></tr>
+              <tr><td>12 ene, 09:10</td><td>Marta Vidal</td><td class="op">Alta</td><td>40 unidades</td></tr>
+            </table>
+          </div>
+        </div>
       </article>
-      <article>
-        <h3>Integración y procesos de datos</h3>
+      <article class="perfil">
+        <button type="button" class="pestana" id="p-administracion" aria-expanded="false" aria-controls="administracion">Administración y documentos</button>
+        <div class="panel" id="administracion" role="region" aria-labelledby="p-administracion">
+          <div class="explica">
+            <h3>Dejar de rehacer el mismo documento</h3>
+            <p>Plantillas por bloques, solicitudes y aprobaciones en un único sitio.</p>
+            <ul><li>Plantillas con versiones</li><li>Solicitudes de gastos y compras</li><li>Circuitos de aprobación</li><li>Justificantes y archivo</li></ul>
+          </div>
+          <div class="pantalla" role="img" aria-label="Ejemplo de documento por bloques con su circuito de aprobación">
+            <div class="cabeza"><b>Informe de revisión</b>Documento 0231 <mark class="curso">Pendiente de aprobar</mark></div>
+            <div class="dos">
+              <ul class="bloques"><li>Datos generales <span>versión 3</span></li><li>Mediciones <span>versión 1</span></li><li>Incidencias detectadas <span>versión 2</span></li><li>Conformidad y firma <span>versión 2</span></li><li class="mas">Añadir bloque</li></ul>
+              <ol class="firmas"><li class="ok"><b>Preparado</b>Eva Ramos, 14 ene</li><li class="ok"><b>Revisado</b>Marta Vidal, 15 ene</li><li class="ahora"><b>Aprobación</b>Pendiente de Luis Ortega</li><li><b>Archivo</b>Automático al aprobarse</li></ol>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="nota">Ejemplos con datos ficticios.</p>
+    <div class="conexion">
+      <div>
+        <h3>Conectado con lo que la empresa ya utiliza</h3>
         <p>Cargas, comprobaciones y migraciones entre sistemas, de forma programada. Los errores se registran y se notifican.</p>
-        <pre class="muestra registro" aria-label="Ejemplo: registro de un proceso nocturno"><i>03:00:02</i>  Carga de pedidos  1.284 filas
+      </div>
+      <pre class="registro" aria-label="Ejemplo: registro de un proceso nocturno"><i>03:00:02</i>  Carga de pedidos  1.284 filas
 <i>03:00:41</i>  Validación        1.281 correctas
 <i>03:00:41</i>  <b>Rechazadas        3 filas</b>
 <i>03:00:42</i>  Aviso enviado a compras</pre>
-      </article>
     </div>
   </section>
 
@@ -274,6 +335,32 @@
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(lienzo);
     medir();
     requestAnimationFrame(cuadro);
+  })();
+</script>
+
+<script>
+  // Soluciones por perfil: uno abierto cada vez, con enlace directo (por ejemplo, #calidad).
+  (() => {
+    const perfiles = [...document.querySelectorAll('.perfil')];
+    const abrir = (perfil) => perfiles.forEach((p) => {
+      p.classList.toggle('abierto', p === perfil);
+      p.querySelector('.pestana').setAttribute('aria-expanded', String(p === perfil));
+    });
+    const deEnlace = () => {
+      const perfil = perfiles.find((p) => p.querySelector('.panel').id === location.hash.slice(1));
+      if (!perfil) return;
+      abrir(perfil);
+      const movil = getComputedStyle(perfil).display !== 'contents';
+      (movil ? perfil : document.getElementById('soluciones')).scrollIntoView({ behavior: 'instant' });
+    };
+    perfiles.forEach((perfil) => perfil.querySelector('.pestana').addEventListener('click', (e) => {
+      abrir(perfil);
+      history.replaceState(history.state, '', '#' + perfil.querySelector('.panel').id);
+      // En móvil, al cerrarse el anterior, el pulsado puede quedar por encima de la pantalla.
+      if (e.currentTarget.getBoundingClientRect().top < 80) perfil.scrollIntoView({ behavior: 'instant' });
+    }));
+    addEventListener('hashchange', deEnlace);
+    deEnlace();
   })();
 </script>
 </body>

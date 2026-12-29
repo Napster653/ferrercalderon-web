@@ -20,7 +20,7 @@ table { width: 100%; border-collapse: collapse; }
 
 h1, h2, h3, .marca, .correo { font-family: var(--fina); font-weight: 600; line-height: 1.15; letter-spacing: -.012em; text-wrap: balance; }
 h1 em { font-style: normal; color: var(--acento); }
-h1 { font-size: clamp(2.6rem, 5.4vw, 6rem); line-height: 1.08; letter-spacing: -.022em; }
+h1 { font-size: clamp(2.35rem, 4.3vw, 6.2rem); line-height: 1.08; letter-spacing: -.022em; }
 h2 { font-size: clamp(1.8rem, 2.600vw, 2.700rem); }
 h3 { font-size: 1.3rem; }
 
@@ -37,7 +37,29 @@ nav a:not(.boton):hover { color: var(--acento); }
 .boton:hover { background: #7fd0de; }
 
 .portada { background: radial-gradient(70% 60% at 60% 62%, #12323e 0, transparent 100%) no-repeat; padding: clamp(44px, 5vw, 92px) var(--lado) var(--espacio); }
-.titular { display: grid; grid-template-columns: 1.25fr 1fr; align-items: end; gap: 24px clamp(32px, 6vw, 130px); margin-bottom: clamp(36px, 4vw, 72px); }
+/* Todas las frases ocupan la misma celda: el hueco mide siempre lo que la más larga */
+.pase h1 { display: grid; cursor: pointer; }
+.frase { grid-area: 1 / 1; align-self: end; visibility: hidden; opacity: 0; transform: translateY(.18em); transition: opacity .35s, transform .35s, visibility 0s .35s; }
+.frase.actual { visibility: visible; opacity: 1; transform: none; transition: opacity .45s .15s, transform .45s .15s, visibility 0s; }
+.frase em { display: block; }
+.mandos { display: flex; align-items: center; gap: 7px; margin: 1.2rem 0 0 -.45rem; }
+.mandos[hidden] { display: none; }
+.mandos button { padding: 0; border: 0; background: none; color: var(--suave); cursor: pointer; }
+.flecha { width: 2.3rem; height: 2.3rem; border-radius: 5px; }
+.flecha:hover { color: var(--texto); background: var(--panel-2); }
+.flecha svg { display: block; width: 1.45rem; height: 1.45rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tramo { width: clamp(24px, 2.6vw, 62px); height: 2.3rem; display: grid; align-items: center; }
+.tramo::before { content: none; }
+.tramo i { display: block; height: 5px; border-radius: 3px; background: linear-gradient(var(--acento), var(--acento)) no-repeat 0 0 / 0 100% #33434f; }
+.tramo:hover i, .tramo.actual i { background-color: #5b7280; }
+.tramo.actual { animation: reloj 5.5s linear forwards; }
+.tramo.actual i { background-size: var(--lleno, 100%) 100%; animation: llenar 5.5s linear; }
+@keyframes reloj { to { opacity: 1; } }
+@keyframes llenar { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
+.pase h1:hover ~ .mandos .tramo, .pase h1:hover ~ .mandos .tramo i, .parado .tramo, .parado .tramo i { animation-play-state: paused; }
+.pausa .r, .parado .pausa .p { display: none; }
+.parado .pausa .r { display: inline; }
+.titular { display: grid; grid-template-columns: 2fr 1fr; align-items: end; gap: 24px clamp(32px, 6vw, 130px); margin-bottom: clamp(36px, 4vw, 72px); }
 .titular p { margin-bottom: 26px; font-size: clamp(1.08rem, 1.25vw, 1.25rem); color: #c4d0d9; }
 
 .ventana { box-shadow: 0 30px 90px rgb(0 0 0 / .5); display: grid; grid-template-columns: 14rem minmax(0, 1fr) 23rem; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; background: var(--panel); font-size: .95rem; line-height: 1.45; }
@@ -136,4 +158,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
   .registro { font-size: .78rem; padding: 14px; }
   .listado th, .listado td { padding: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .frase, .frase.actual { transition: none; transform: none; }
+  .tramo.actual, .tramo.actual i { animation: none; }
+  .pausa { display: none; }
+}

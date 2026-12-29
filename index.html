@@ -32,27 +32,27 @@
 <main id="contenido">
   <section class="portada" id="inicio">
     <div class="titular">
-      <h1 id="titular">Cuando el Excel <em>se queda corto</em></h1>
-      <script>
-        // Una frase por visita: al azar al entrar y la siguiente en cada recarga.
-        (() => {
-          const frases = [
-            ['Cuando el Excel', 'se queda corto'],
-            ['Hay vida', 'más allá del Excel'],
-            ['No todo se arregla', 'con otra hoja de cálculo'],
-            ['Copiar y pegar', 'no es un proceso'],
-            ['Que nada dependa', 'de que alguien se acuerde'],
-            ['El archivo «final (2)»', 'no es un sistema'],
-          ];
-          const previa = history.state?.frase;
-          const n = Number.isInteger(previa) ? (previa + 1) % frases.length : Math.floor(Math.random() * frases.length);
-          history.replaceState({ ...history.state, frase: n }, '');
-          const [inicio, final] = frases[n];
-          const resalte = document.createElement('em');
-          resalte.textContent = final;
-          document.getElementById('titular').replaceChildren(inicio + ' ', resalte);
-        })();
-      </script>
+      <div class="pase" id="pase">
+        <h1>
+          <span class="frase actual">Cuando el Excel <em>se queda corto</em></span>
+          <span class="frase">Hay vida <em>más allá del Excel</em></span>
+          <span class="frase">No todo se arregla <em>con otra hoja de cálculo</em></span>
+          <span class="frase">Copiar y pegar <em>no es un proceso</em></span>
+          <span class="frase">Que nada dependa <em>de que alguien se acuerde</em></span>
+          <span class="frase">El archivo «final (2)» <em>no es un sistema</em></span>
+        </h1>
+        <div class="mandos" hidden>
+          <button type="button" class="flecha" data-paso="-1" aria-label="Frase anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="tramo" aria-label="Frase 1 de 6"><i></i></button>
+          <button type="button" class="tramo" aria-label="Frase 2 de 6"><i></i></button>
+          <button type="button" class="tramo" aria-label="Frase 3 de 6"><i></i></button>
+          <button type="button" class="tramo" aria-label="Frase 4 de 6"><i></i></button>
+          <button type="button" class="tramo" aria-label="Frase 5 de 6"><i></i></button>
+          <button type="button" class="tramo" aria-label="Frase 6 de 6"><i></i></button>
+          <button type="button" class="flecha" data-paso="1" aria-label="Frase siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button type="button" class="flecha pausa" aria-label="Pausar el pase de frases"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="r" d="M9 6l9 6-9 6z"/></svg></button>
+        </div>
+      </div>
       <div>
         <p>Software a medida, aplicaciones internas y externas, automatización e integración de datos para empresas.</p>
         <a class="boton" href="#contacto">Solicitar una valoración</a>
@@ -180,5 +180,38 @@
   <span>© 2026 Pablo Antonio Ferrer Calderón</span>
   <span>Desarrollo de software y automatización</span>
 </footer>
+
+<script>
+  // Pase de frases: la barra de cada tramo hace de reloj y, al llenarse, pasa a la siguiente.
+  (() => {
+    const pase = document.getElementById('pase');
+    const frases = [...pase.querySelectorAll('.frase')];
+    const tramos = [...pase.querySelectorAll('.tramo')];
+    const pausa = pase.querySelector('.pausa');
+    let n = 0;
+    const ir = (i) => {
+      n = (i + frases.length) % frases.length;
+      frases.forEach((f, k) => f.classList.toggle('actual', k === n));
+      tramos.forEach((t, k) => {
+        t.classList.toggle('actual', k === n);
+        k === n ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current');
+      });
+      history.replaceState({ ...history.state, frase: n }, '');
+    };
+    tramos.forEach((t, k) => {
+      t.addEventListener('click', () => ir(k));
+      t.addEventListener('animationend', () => ir(n + 1));
+    });
+    pase.querySelectorAll('[data-paso]').forEach((b) => b.addEventListener('click', () => ir(n + Number(b.dataset.paso))));
+    pase.querySelector('h1').addEventListener('click', () => ir(n + 1));
+    pausa.addEventListener('click', () => {
+      const parado = pase.classList.toggle('parado');
+      pausa.setAttribute('aria-label', parado ? 'Reanudar el pase de frases' : 'Pausar el pase de frases');
+    });
+    pase.querySelector('.mandos').hidden = false;
+    const previa = history.state?.frase;
+    ir(Number.isInteger(previa) ? previa + 1 : Math.floor(Math.random() * frases.length));
+  })();
+</script>
 </body>
 </html>

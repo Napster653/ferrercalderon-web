@@ -20,7 +20,7 @@ table { width: 100%; border-collapse: collapse; }
 
 h1, h2, h3, .marca, .correo { font-family: var(--fina); font-weight: 600; line-height: 1.15; letter-spacing: -.012em; text-wrap: balance; }
 h1 em { font-style: normal; color: var(--acento); }
-h1 { font-size: clamp(2.35rem, 4.3vw, 6.2rem); line-height: 1.08; letter-spacing: -.022em; }
+h1 { font-size: clamp(2.2rem, 4vw, 5.9rem); line-height: 1.08; letter-spacing: -.022em; }
 h2 { font-size: clamp(1.8rem, 2.600vw, 2.700rem); }
 h3 { font-size: 1.3rem; }
 
@@ -48,7 +48,7 @@ nav a:not(.boton):hover { color: var(--acento); }
 .flecha { width: 2.3rem; height: 2.3rem; border-radius: 5px; }
 .flecha:hover { color: var(--texto); background: var(--panel-2); }
 .flecha svg { display: block; width: 1.45rem; height: 1.45rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.tramo { width: clamp(24px, 2.6vw, 62px); height: 2.3rem; display: grid; align-items: center; }
+.tramo { width: clamp(24px, 2.3vw, 56px); height: 2.3rem; display: grid; align-items: center; }
 .tramo::before { content: none; }
 .tramo i { display: block; height: 5px; border-radius: 3px; background: linear-gradient(var(--acento), var(--acento)) no-repeat 0 0 / 0 100% #33434f; }
 .tramo:hover i, .tramo.actual i { background-color: #5b7280; }
@@ -151,6 +151,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
   .persona { padding: 26px 0 0; border-left: 0; border-top: 1px solid var(--linea); }
 }
 @media (max-width: 640px) {
+  h1 { font-size: clamp(1.5rem, 7vw, 2.4rem); }
+  .mandos { gap: 3px; }
+  .tramo { width: 18px; }
   .marca span, nav a:not(.boton), .op, .filtros span { display: none; }
   .metodo ol, .problemas ul { grid-template-columns: minmax(0, 1fr); }
   .ruta { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }

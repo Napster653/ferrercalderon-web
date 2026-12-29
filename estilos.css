@@ -36,7 +36,8 @@ nav a:not(.boton):hover { color: var(--acento); }
 .boton { display: inline-block; padding: 10px 20px; border-radius: 5px; background: var(--acento); color: #06232a; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .boton:hover { background: #7fd0de; }
 
-.portada { background: radial-gradient(70% 60% at 60% 62%, #12323e 0, transparent 100%) no-repeat; padding: clamp(44px, 5vw, 92px) var(--lado) var(--espacio); }
+.portada { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(70% 60% at 60% 62%, #12323e 0, transparent 100%) no-repeat; padding: clamp(44px, 5vw, 92px) var(--lado) var(--espacio); }
+.onda { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; height: 31rem; -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / .1) 22%, #000 52%, #000 60%, rgb(0 0 0 / .45) 78%, #000), linear-gradient(transparent, #000 18%, #000 74%, transparent); mask-image: linear-gradient(90deg, rgb(0 0 0 / .1) 22%, #000 52%, #000 60%, rgb(0 0 0 / .45) 78%, #000), linear-gradient(transparent, #000 18%, #000 74%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
 /* Todas las frases ocupan la misma celda: el hueco mide siempre lo que la más larga */
 .pase h1 { display: grid; cursor: pointer; }
 .frase { grid-area: 1 / 1; align-self: end; visibility: hidden; opacity: 0; transform: translateY(.18em); transition: opacity .35s, transform .35s, visibility 0s .35s; }
@@ -147,6 +148,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
   .metodo ol, .problemas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
+  .onda { -webkit-mask-image: linear-gradient(transparent, rgb(0 0 0 / .4) 30%, rgb(0 0 0 / .4) 75%, transparent); mask-image: linear-gradient(transparent, rgb(0 0 0 / .4) 30%, rgb(0 0 0 / .4) 75%, transparent); }
   .titular, .casos, .contacto, .tecnologia dl > div { grid-template-columns: minmax(0, 1fr); }
   .persona { padding: 26px 0 0; border-left: 0; border-top: 1px solid var(--linea); }
 }

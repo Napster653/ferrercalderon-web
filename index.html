@@ -8,7 +8,7 @@
 <!-- Quitar al activar el dominio definitivo -->
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Ferrer Calderón · Desarrollo de software y automatización">
-<meta property="og:description" content="Aplicaciones internas, automatización e integración de datos para empresas.">
+<meta property="og:description" content="Cuando el Excel se queda corto: software a medida, automatización e integración de datos para empresas.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta name="theme-color" content="#0c1218">
@@ -32,9 +32,29 @@
 <main id="contenido">
   <section class="portada" id="inicio">
     <div class="titular">
-      <h1>Software a medida para el trabajo que hoy va en <em>Excel</em></h1>
+      <h1 id="titular">Cuando el Excel <em>se queda corto</em></h1>
+      <script>
+        // Una frase por visita: al azar al entrar y la siguiente en cada recarga.
+        (() => {
+          const frases = [
+            ['Cuando el Excel', 'se queda corto'],
+            ['Hay vida', 'más allá del Excel'],
+            ['No todo se arregla', 'con otra hoja de cálculo'],
+            ['Copiar y pegar', 'no es un proceso'],
+            ['Que nada dependa', 'de que alguien se acuerde'],
+            ['El archivo «final (2)»', 'no es un sistema'],
+          ];
+          const previa = history.state?.frase;
+          const n = Number.isInteger(previa) ? (previa + 1) % frases.length : Math.floor(Math.random() * frases.length);
+          history.replaceState({ ...history.state, frase: n }, '');
+          const [inicio, final] = frases[n];
+          const resalte = document.createElement('em');
+          resalte.textContent = final;
+          document.getElementById('titular').replaceChildren(inicio + ' ', resalte);
+        })();
+      </script>
       <div>
-        <p>Aplicaciones internas, automatización e integración de datos para empresas. Sobre Microsoft 365 cuando basta, y con desarrollo propio cuando no.</p>
+        <p>Software a medida, automatización e integración de datos para empresas. Sobre Microsoft 365 cuando basta, y con desarrollo propio cuando no.</p>
         <a class="boton" href="#contacto">Solicitar una valoración</a>
       </div>
     </div>
@@ -75,7 +95,7 @@
   </section>
 
   <section class="problemas" aria-labelledby="problemas-t">
-    <h2 id="problemas-t">Cuando el Excel se queda corto</h2>
+    <h2 id="problemas-t">Señales de que hace falta algo más</h2>
     <ul>
       <li>Varias personas tocan el mismo Excel y nadie sabe cuál es la última versión.</li>
       <li>Los mismos datos se copian a mano de un programa a otro.</li>

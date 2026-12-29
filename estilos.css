@@ -21,7 +21,7 @@ table { width: 100%; border-collapse: collapse; }
 h1, h2, h3, .marca { font-family: var(--fina); font-weight: 600; line-height: 1.15; letter-spacing: -.012em; text-wrap: balance; }
 h1 em { font-style: normal; color: var(--acento); }
 h1 { font-size: clamp(2.2rem, 4vw, 5.9rem); line-height: 1.08; letter-spacing: -.022em; }
-h2 { font-size: clamp(1.8rem, 2.600vw, 2.700rem); }
+h2 { font-size: clamp(1.8rem, 2.6vw, 2.7rem); }
 h3 { font-size: 1.3rem; }
 
 .saltar { position: absolute; left: -9999px; }
@@ -51,11 +51,10 @@ nav a:not(.boton):hover { color: var(--acento); }
 .flecha:hover { color: var(--texto); background: var(--panel-2); }
 .flecha svg { display: block; width: 1.45rem; height: 1.45rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .tramo { width: clamp(24px, 2.3vw, 56px); height: 2.3rem; display: grid; align-items: center; }
-.tramo::before { content: none; }
-.tramo i { display: block; height: 5px; border-radius: 3px; background: linear-gradient(var(--acento), var(--acento)) no-repeat 0 0 / 0 100% #33434f; }
-.tramo:hover i, .tramo.actual i { background-color: #5b7280; }
+.tramo i { display: block; height: 5px; border-radius: 3px; background: linear-gradient(var(--acento), var(--acento)) no-repeat 0 0 / 0 100% #647c8a; }
+.tramo:hover i, .tramo.actual i { height: 9px; border-radius: 5px; }
 .tramo.actual { animation: reloj 5.5s linear forwards; }
-.tramo.actual i { background-size: var(--lleno, 100%) 100%; animation: llenar 5.5s linear; }
+.tramo.actual i { background-size: 100% 100%; animation: llenar 5.5s linear; }
 @keyframes reloj { to { opacity: 1; } }
 @keyframes llenar { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
 .pase h1:hover ~ .mandos .tramo, .pase h1:hover ~ .mandos .tramo i, .parado .tramo, .parado .tramo i { animation-play-state: paused; }
@@ -151,18 +150,18 @@ td .barra { margin-top: 5px; }
 .registro i { font-style: normal; color: var(--suave); } .registro b { font-weight: 400; color: #ffb3a8; }
 
 .problemas { padding: var(--espacio) var(--lado); border-top: 1px solid var(--linea); background: var(--panel); }
-.problemas ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(24px, 3vw, 64px); margin-top: clamp(24px, 2.500vw, 42px); }
+.problemas ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(24px, 3vw, 64px); margin-top: clamp(24px, 2.5vw, 42px); }
 .problemas li { padding-left: 18px; border-left: 2px solid var(--acento); font-size: 1.12rem; color: #d5dfe6; }
 
-.tecnologia { display: grid; grid-template-columns: 1fr 2.600fr; gap: 28px clamp(32px, 5vw, 110px); background: var(--panel); }
+.tecnologia { display: grid; grid-template-columns: 1fr 2.6fr; gap: 28px clamp(32px, 5vw, 110px); background: var(--panel); }
 .intro p { margin-top: 16px; color: #c4d0d9; }
-.tecnologia dl > div { display: grid; grid-template-columns: 1fr 1.700fr 1fr; gap: 6px clamp(20px, 2.500vw, 54px); padding: 20px 0; border-top: 1px solid var(--linea); }
+.tecnologia dl > div { display: grid; grid-template-columns: 1fr 1.7fr 1fr; gap: 6px clamp(20px, 2.5vw, 54px); padding: 20px 0; border-top: 1px solid var(--linea); }
 .tecnologia dl > div:first-child { border-top: 0; padding-top: 6px; }
 dt { font-weight: 600; font-size: 1.1rem; }
 dd { margin: 0; color: #c4d0d9; }
 .con { color: var(--acento); }
 
-.metodo ol { counter-reset: paso; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 64px); margin-top: clamp(26px, 2.800vw, 48px); }
+.metodo ol { counter-reset: paso; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(24px, 3vw, 64px); margin-top: clamp(26px, 2.8vw, 48px); }
 .metodo li { counter-increment: paso; padding-top: 18px; border-top: 2px solid var(--acento); }
 .metodo h3::before { content: counter(paso) ". "; color: var(--acento); }
 .metodo p { margin-top: 10px; color: #c4d0d9; }
@@ -225,6 +224,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
 }
 @media (max-width: 640px) {
   h1 { font-size: clamp(1.5rem, 7vw, 2.4rem); }
+  h2, .llamada h2 { font-size: 1.55rem; }
   .acciones > * { width: 100%; justify-content: space-between; text-align: center; }
   .copiar { padding: 14px 16px; font-size: 1rem; }
   .explica ul, .dos { grid-template-columns: minmax(0, 1fr); }
@@ -233,14 +233,17 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
   .pantalla { font-size: .86rem; }
   .pantalla th, .pantalla td { padding-right: 8px; }
   .mandos { gap: 3px; }
-  .tramo { width: 18px; }
+  .tramo { width: 21px; }
+  .marca { font-size: 1.15rem; white-space: nowrap; }
+  nav .boton { padding: 9px 14px; font-size: .95rem; }
   .marca span, nav a:not(.boton), .op, .filtros span { display: none; }
   .metodo ol, .problemas ul { grid-template-columns: minmax(0, 1fr); }
   .ruta { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
-  .estados li { grid-template-columns: 1fr auto auto; gap: 10px; }
   .registro { font-size: .78rem; padding: 14px; }
   .listado th, .listado td { padding: 12px; }
 }
+@media (max-width: 370px) { .tramo { display: none; } }
+@media (forced-colors: active) { .tramo i { border: 1px solid; } .tramo.actual i { background: Highlight; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .frase, .frase.actual { transition: none; transform: none; }

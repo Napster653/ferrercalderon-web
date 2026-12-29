@@ -22,6 +22,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="estilos.css">
+<noscript><style>.perfiles, .perfil { display: block; } .panel { display: grid; visibility: visible; } .panel > * { opacity: 1; }</style></noscript>
 </head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -53,14 +54,14 @@
         </h1>
         <div class="mandos" hidden>
           <button type="button" class="flecha" data-paso="-1" aria-label="Frase anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button type="button" class="tramo" aria-label="Frase 1 de 8"><i></i></button>
-          <button type="button" class="tramo" aria-label="Frase 2 de 8"><i></i></button>
-          <button type="button" class="tramo" aria-label="Frase 3 de 8"><i></i></button>
-          <button type="button" class="tramo" aria-label="Frase 4 de 8"><i></i></button>
-          <button type="button" class="tramo" aria-label="Frase 5 de 8"><i></i></button>
-          <button type="button" class="tramo" aria-label="Frase 6 de 8"><i></i></button>
-          <button type="button" class="tramo" aria-label="Frase 7 de 8"><i></i></button>
-          <button type="button" class="tramo" aria-label="Frase 8 de 8"><i></i></button>
+          <button type="button" class="tramo" aria-label="Frase 1 de 8: Hay vida más allá del Excel"><i></i></button>
+          <button type="button" class="tramo" aria-label="Frase 2 de 8: No todo se arregla con otra hoja de cálculo"><i></i></button>
+          <button type="button" class="tramo" aria-label="Frase 3 de 8: Copiar y pegar no es un proceso"><i></i></button>
+          <button type="button" class="tramo" aria-label="Frase 4 de 8: Que nada dependa de que alguien se acuerde"><i></i></button>
+          <button type="button" class="tramo" aria-label="Frase 5 de 8: El archivo «final (2)» no es un sistema"><i></i></button>
+          <button type="button" class="tramo" aria-label="Frase 6 de 8: «Te lo reenvío» no es una integración"><i></i></button>
+          <button type="button" class="tramo" aria-label="Frase 7 de 8: Tu negocio merece algo mejor que una macro de 2009"><i></i></button>
+          <button type="button" class="tramo" aria-label="Frase 8 de 8: El post-it en la pantalla no cuenta como recordatorio"><i></i></button>
           <button type="button" class="flecha" data-paso="1" aria-label="Frase siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           <button type="button" class="flecha pausa" aria-label="Pausar el movimiento"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M9 6v12M15 6v12"/><path class="r" d="M9 6l9 6-9 6z"/></svg></button>
         </div>
@@ -121,8 +122,8 @@
     <h2>Soluciones para cada perfil</h2>
     <div class="perfiles" id="perfiles">
       <article class="perfil abierto">
-        <button type="button" class="pestana" id="p-direccion" aria-expanded="true" aria-controls="direccion">Dirección y gestión</button>
-        <div class="panel" id="direccion" role="region" aria-labelledby="p-direccion">
+        <button type="button" class="pestana" id="p-direccion" aria-expanded="true" aria-controls="panel-direccion">Dirección y gestión</button>
+        <div class="panel" id="panel-direccion" role="region" aria-labelledby="p-direccion">
           <div class="explica">
             <h3>Ver cómo va todo sin tener que preguntar</h3>
             <p>La información de cada equipo reunida en un panel que se actualiza solo.</p>
@@ -132,19 +133,19 @@
             <div class="cifras"><div><b>12</b>Proyectos activos</div><div><b>9</b>En plazo</div><div class="mal"><b>2</b>Con retraso</div><div><b>1</b>Sin empezar</div></div>
             <div class="dos">
               <table><tr><th>Proyecto</th><th class="op">Responsable</th><th>Avance</th><th>Estado</th></tr>
-                <tr><td>Ampliación de almacén</td><td class="op">Luis Ortega</td><td><i class="barra " style="--v:80%"></i></td><td><mark class="hecha">En plazo</mark></td></tr>
+                <tr><td>Ampliación de almacén</td><td class="op">Luis Ortega</td><td><i class="barra" style="--v:80%"></i></td><td><mark class="hecha">En plazo</mark></td></tr>
                 <tr><td>Auditoría anual</td><td class="op">Marta Vidal</td><td><i class="barra roja" style="--v:45%"></i></td><td><mark class="tarde">Con retraso</mark></td></tr>
-                <tr><td>Línea de envasado</td><td class="op">Eva Ramos</td><td><i class="barra " style="--v:60%"></i></td><td><mark class="hecha">En plazo</mark></td></tr>
-                <tr><td>Plan de formación</td><td class="op">Raúl Soto</td><td><i class="barra " style="--v:0%"></i></td><td><mark class="nueva">Sin empezar</mark></td></tr>
+                <tr><td>Línea de envasado</td><td class="op">Eva Ramos</td><td><i class="barra" style="--v:60%"></i></td><td><mark class="hecha">En plazo</mark></td></tr>
+                <tr><td>Plan de formación</td><td class="op">Raúl Soto</td><td><i class="barra" style="--v:0%"></i></td><td><mark class="nueva">Sin empezar</mark></td></tr>
               </table>
-              <div class="carga"><b>Tareas abiertas por persona</b><p>Marta Vidal <span>9</span><i class="barra " style="--v:90%"></i></p><p>Luis Ortega <span>6</span><i class="barra " style="--v:60%"></i></p><p>Eva Ramos <span>4</span><i class="barra " style="--v:40%"></i></p><p>Raúl Soto <span>3</span><i class="barra " style="--v:30%"></i></p></div>
+              <div class="carga"><b>Tareas abiertas por persona</b><p>Marta Vidal <span>9</span><i class="barra" style="--v:90%"></i></p><p>Luis Ortega <span>6</span><i class="barra" style="--v:60%"></i></p><p>Eva Ramos <span>4</span><i class="barra" style="--v:40%"></i></p><p>Raúl Soto <span>3</span><i class="barra" style="--v:30%"></i></p></div>
             </div>
           </div>
         </div>
       </article>
       <article class="perfil">
-        <button type="button" class="pestana" id="p-almacen" aria-expanded="false" aria-controls="almacen">Almacén e inventario</button>
-        <div class="panel" id="almacen" role="region" aria-labelledby="p-almacen">
+        <button type="button" class="pestana" id="p-almacen" aria-expanded="false" aria-controls="panel-almacen">Almacén e inventario</button>
+        <div class="panel" id="panel-almacen" role="region" aria-labelledby="p-almacen">
           <div class="explica">
             <h3>Saber qué hay, dónde está y qué falta</h3>
             <p>Existencias al día, con avisos antes de que algo se agote o caduque.</p>
@@ -153,18 +154,18 @@
           <div class="pantalla" role="img" aria-label="Ejemplo de inventario con ubicación, lote, caducidad, existencias y avisos">
             <div class="filtros"><span>Ubicación: todas</span><span>Stock bajo: 1</span><span>Caducan en 30 días: 1</span><em>Registrar entrada</em></div>
             <table><tr><th>Material</th><th class="op">Ubicación</th><th class="op">Lote</th><th class="op">Caduca</th><th>Existencias</th><th>Aviso</th></tr>
-              <tr><td>Guantes de nitrilo</td><td class="op">Estante A-03</td><td class="op">L2291</td><td class="op">nov 2028</td><td>420 <i class="barra " style="--v:84%"></i></td><td><mark class="hecha">Correcto</mark></td></tr>
-              <tr><td>Reactivo B</td><td class="op">Cámara 1</td><td class="op">L1187</td><td class="op">18 ene 2027</td><td>36 <i class="barra " style="--v:55%"></i></td><td><mark class="aviso">Caduca pronto</mark></td></tr>
+              <tr><td>Guantes de nitrilo</td><td class="op">Estante A-03</td><td class="op">L2291</td><td class="op">nov 2028</td><td>420 <i class="barra" style="--v:84%"></i></td><td><mark class="hecha">Correcto</mark></td></tr>
+              <tr><td>Reactivo B</td><td class="op">Cámara 1</td><td class="op">L1187</td><td class="op">18 ene 2027</td><td>36 <i class="barra" style="--v:55%"></i></td><td><mark class="aviso">Caduca pronto</mark></td></tr>
               <tr><td>Etiquetas térmicas</td><td class="op">Estante B-12</td><td class="op">L0875</td><td class="op">Sin caducidad</td><td>8 <i class="barra roja" style="--v:12%"></i></td><td><mark class="tarde">Stock bajo</mark></td></tr>
-              <tr><td>Cajas de envío</td><td class="op">Estante C-01</td><td class="op">L0912</td><td class="op">Sin caducidad</td><td>310 <i class="barra " style="--v:70%"></i></td><td><mark class="hecha">Correcto</mark></td></tr>
-              <tr><td>Film protector</td><td class="op">Estante C-04</td><td class="op">L0940</td><td class="op">Sin caducidad</td><td>64 <i class="barra " style="--v:62%"></i></td><td><mark class="hecha">Correcto</mark></td></tr>
+              <tr><td>Cajas de envío</td><td class="op">Estante C-01</td><td class="op">L0912</td><td class="op">Sin caducidad</td><td>310 <i class="barra" style="--v:70%"></i></td><td><mark class="hecha">Correcto</mark></td></tr>
+              <tr><td>Film protector</td><td class="op">Estante C-04</td><td class="op">L0940</td><td class="op">Sin caducidad</td><td>64 <i class="barra" style="--v:62%"></i></td><td><mark class="hecha">Correcto</mark></td></tr>
             </table>
           </div>
         </div>
       </article>
       <article class="perfil">
-        <button type="button" class="pestana" id="p-calidad" aria-expanded="false" aria-controls="calidad">Calidad y trazabilidad</button>
-        <div class="panel" id="calidad" role="region" aria-labelledby="p-calidad">
+        <button type="button" class="pestana" id="p-calidad" aria-expanded="false" aria-controls="panel-calidad">Calidad y trazabilidad</button>
+        <div class="panel" id="panel-calidad" role="region" aria-labelledby="p-calidad">
           <div class="explica">
             <h3>Responder qué pasó, cuándo y quién lo hizo</h3>
             <p>Cada movimiento y cada cambio quedan registrados, listos para una revisión.</p>
@@ -183,8 +184,8 @@
         </div>
       </article>
       <article class="perfil">
-        <button type="button" class="pestana" id="p-administracion" aria-expanded="false" aria-controls="administracion">Administración y documentos</button>
-        <div class="panel" id="administracion" role="region" aria-labelledby="p-administracion">
+        <button type="button" class="pestana" id="p-administracion" aria-expanded="false" aria-controls="panel-administracion">Administración y documentos</button>
+        <div class="panel" id="panel-administracion" role="region" aria-labelledby="p-administracion">
           <div class="explica">
             <h3>Dejar de rehacer el mismo documento</h3>
             <p>Plantillas por bloques, solicitudes y aprobaciones en un único sitio.</p>
@@ -206,7 +207,7 @@
         <h3>Conectado con lo que la empresa ya utiliza</h3>
         <p>Cargas, comprobaciones y migraciones entre sistemas, de forma programada. Los errores se registran y se notifican.</p>
       </div>
-      <pre class="registro" aria-label="Ejemplo: registro de un proceso nocturno"><i>03:00:02</i>  Carga de pedidos  1.284 filas
+      <pre class="registro" role="group" aria-label="Ejemplo: registro de un proceso nocturno"><i>03:00:02</i>  Carga de pedidos  1.284 filas
 <i>03:00:41</i>  Validación        1.281 correctas
 <i>03:00:41</i>  <b>Rechazadas        3 filas</b>
 <i>03:00:42</i>  Aviso enviado a compras</pre>
@@ -285,7 +286,7 @@
     };
     tramos.forEach((t, k) => {
       t.addEventListener('click', () => ir(k));
-      t.addEventListener('animationend', () => ir(n + 1));
+      t.addEventListener('animationend', (e) => { if (e.target === t) ir(n + 1); });
     });
     pase.querySelectorAll('[data-paso]').forEach((b) => b.addEventListener('click', () => ir(n + Number(b.dataset.paso))));
     pase.querySelector('h1').addEventListener('click', () => ir(n + 1));
@@ -436,21 +437,25 @@
       p.classList.toggle('abierto', p === perfil);
       p.querySelector('.pestana').setAttribute('aria-expanded', String(p === perfil));
     });
+    const nombre = (perfil) => perfil.querySelector('.pestana').id.slice(2);
     const deEnlace = () => {
-      const perfil = perfiles.find((p) => p.querySelector('.panel').id === location.hash.slice(1));
-      if (!perfil) return;
-      abrir(perfil);
-      const movil = getComputedStyle(perfil).display !== 'contents';
-      (movil ? perfil : document.getElementById('soluciones')).scrollIntoView({ behavior: 'instant' });
+      const perfil = perfiles.find((p) => nombre(p) === location.hash.slice(1));
+      if (perfil) abrir(perfil);
+      return perfil;
     };
     perfiles.forEach((perfil) => perfil.querySelector('.pestana').addEventListener('click', (e) => {
       abrir(perfil);
-      history.replaceState(history.state, '', '#' + perfil.querySelector('.panel').id);
+      history.replaceState(history.state, '', '#' + nombre(perfil));
       // En móvil, al cerrarse el anterior, el pulsado puede quedar por encima de la pantalla.
       if (e.currentTarget.getBoundingClientRect().top < 80) perfil.scrollIntoView({ behavior: 'instant' });
     }));
     addEventListener('hashchange', deEnlace);
-    deEnlace();
+    // Solo al llegar desde un enlace: al recargar o volver atrás, el navegador recupera la posición.
+    const enlazado = deEnlace();
+    if (enlazado && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+      const movil = getComputedStyle(enlazado).display !== 'contents';
+      (movil ? enlazado : document.getElementById('soluciones')).scrollIntoView({ behavior: 'instant' });
+    }
   })();
 </script>
 

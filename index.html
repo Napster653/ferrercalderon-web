@@ -31,7 +31,7 @@
 
 <main id="contenido">
   <section class="portada" id="inicio">
-    <canvas class="onda" id="onda" aria-hidden="true"></canvas>
+    <canvas class="fondo onda" data-fondo="onda" aria-hidden="true"></canvas>
     <div class="titular">
       <div class="pase" id="pase">
         <h1>
@@ -110,6 +110,7 @@
   </section>
 
   <section class="soluciones" id="soluciones">
+    <canvas class="fondo" data-fondo="diagonales" aria-hidden="true"></canvas>
     <h2>Soluciones para cada perfil</h2>
     <div class="perfiles" id="perfiles">
       <article class="perfil abierto">
@@ -206,6 +207,7 @@
   </section>
 
   <section class="tecnologia" id="tecnologia">
+    <canvas class="fondo" data-fondo="pulsos" aria-hidden="true"></canvas>
     <div class="intro">
       <h2>Tecnología</h2>
       <p>Experiencia profesional en desarrollo de backend, bases de datos y sistemas en producción. La herramienta se elige según el problema.</p>
@@ -220,6 +222,7 @@
   </section>
 
   <section class="metodo" id="metodo">
+    <canvas class="fondo" data-fondo="orden" aria-hidden="true"></canvas>
     <h2>Método</h2>
     <ol>
       <li><h3>Análisis</h3><p>Se revisa el proceso actual, quién interviene y qué limitaciones ponen sistemas, calidad o protección de datos.</p></li>
@@ -289,59 +292,130 @@
 </script>
 
 <script>
-  // Fondo de la portada: una malla de puntos en perspectiva que ondula.
-  // Se detiene con el botón de pausa, fuera de pantalla y si el sistema pide menos movimiento.
+  // Fondos animados, uno distinto por sección. Comparten un único reloj, que solo pinta lo que
+  // está en pantalla y se detiene con el botón de pausa o si el sistema pide menos movimiento.
   (() => {
-    const lienzo = document.getElementById('onda');
-    const ctx = lienzo.getContext('2d');
     const pase = document.getElementById('pase');
     const quieto = matchMedia('(prefers-reduced-motion: reduce)');
-    let ancho = 0, alto = 0, escala = 1, tiempo = 8, antes = 0, visible = true;
+    const azar = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+    const color = (alfa) => `rgb(88 188 205 / ${alfa})`;
 
-    const medir = () => {
-      escala = Math.min(devicePixelRatio || 1, 2);
-      ancho = lienzo.clientWidth;
-      alto = lienzo.clientHeight;
-      lienzo.width = Math.round(ancho * escala);
-      lienzo.height = Math.round(alto * escala);
-      pintar();
-    };
-
-    const pintar = () => {
-      ctx.setTransform(escala, 0, 0, escala, 0, 0);
-      ctx.clearRect(0, 0, ancho, alto);
-      const filas = 34, columnas = Math.round(Math.min(170, Math.max(46, ancho / 14)));
-      for (let f = 0; f < filas; f++) {
-        const z = f / (filas - 1);                       // 0 = lejos, 1 = cerca
-        const base = alto * (0.20 + 0.78 * z ** 1.3);
-        const amplitud = alto * (0.13 + 0.10 * z);
-        const paso = (ancho * (1.05 + 0.55 * z)) / columnas;
-        const lado = (1.1 + 1.5 * z) * Math.max(1, ancho / 1900);
-        for (let i = 0; i <= columnas; i++) {
-          const u = i - columnas / 2;
-          const x = ancho / 2 + u * paso;
-          if (x < -4 || x > ancho + 4) continue;
-          const h = Math.sin(u * 0.085 + tiempo * 0.55 + z * 2.6) * 0.62 + Math.sin(u * 0.041 - tiempo * 0.37 + z * 4.2) * 0.55;
-          const p = x / ancho;                           // del turquesa al azul, de izquierda a derecha
-          ctx.fillStyle = `hsl(${186 + 32 * p} 65% ${54 - 9 * h}% / ${0.34 + 0.4 * z - 0.2 * h})`;
-          ctx.fillRect(x, base + h * amplitud, lado, lado);
+    const dibujos = {
+      // Malla de puntos en perspectiva que ondula.
+      onda(ctx, ancho, alto, t) {
+        const filas = 34, columnas = Math.round(Math.min(170, Math.max(46, ancho / 14)));
+        for (let f = 0; f < filas; f++) {
+          const z = f / (filas - 1);                       // 0 = lejos, 1 = cerca
+          const base = alto * (0.20 + 0.78 * z ** 1.3);
+          const amplitud = alto * (0.13 + 0.10 * z);
+          const paso = (ancho * (1.05 + 0.55 * z)) / columnas;
+          const lado = (1.1 + 1.5 * z) * Math.max(1, ancho / 1900);
+          for (let i = 0; i <= columnas; i++) {
+            const u = i - columnas / 2;
+            const x = ancho / 2 + u * paso;
+            if (x < -4 || x > ancho + 4) continue;
+            const h = Math.sin(u * 0.085 + t * 0.55 + z * 2.6) * 0.62 + Math.sin(u * 0.041 - t * 0.37 + z * 4.2) * 0.55;
+            ctx.fillStyle = `hsl(${186 + 32 * x / ancho} 65% ${54 - 9 * h}% / ${0.34 + 0.4 * z - 0.2 * h})`;
+            ctx.fillRect(x, base + h * amplitud, lado, lado);
+          }
         }
-      }
+      },
+
+      // Diagonales que se desplazan despacio, con destellos que las recorren.
+      diagonales(ctx, ancho, alto, t) {
+        const separacion = Math.max(70, ancho / 24), caida = alto * 0.62;
+        const total = Math.ceil((ancho + caida) / separacion) + 2;
+        const avance = t * 9, saltos = Math.floor(avance / separacion);
+        for (let i = -1; i < total; i++) {
+          const n = i - saltos;                            // cada línea conserva su carácter al avanzar
+          const x = i * separacion + (avance % separacion);
+          ctx.strokeStyle = color(0.07 + 0.07 * azar(n));
+          ctx.lineWidth = 1 + azar(n + 50);
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - caida, alto); ctx.stroke();
+          if (azar(n + 9) < 0.45) continue;
+          const p = (t * (0.035 + 0.04 * azar(n + 3)) + azar(n + 7)) % 1.3 - 0.15, q = p + 0.13;
+          const brillo = ctx.createLinearGradient(x - caida * p, alto * p, x - caida * q, alto * q);
+          brillo.addColorStop(0, color(0)); brillo.addColorStop(0.8, color(0.5)); brillo.addColorStop(1, color(0));
+          ctx.strokeStyle = brillo;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(x - caida * p, alto * p); ctx.lineTo(x - caida * q, alto * q); ctx.stroke();
+        }
+      },
+
+      // Trazos de circuito por los que viajan pulsos.
+      pulsos(ctx, ancho, alto, t) {
+        const pistas = Math.round(Math.min(11, Math.max(6, alto / 70)));
+        for (let k = 0; k < pistas; k++) {
+          const y0 = (k + 0.5) * alto / pistas, salto = (azar(k + 2) - 0.5) * 1.7 * alto / pistas;
+          const x1 = ancho * (0.12 + 0.5 * azar(k + 11)), x2 = x1 + Math.abs(salto), y1 = y0 + salto;
+          const x3 = x2 + ancho * (0.1 + 0.2 * azar(k + 21)), x4 = x3 + Math.abs(salto);
+          const puntos = [[-20, y0], [x1, y0], [x2, y1], [x3, y1], [x4, y0], [ancho + 20, y0]];
+          ctx.strokeStyle = color(0.13);
+          ctx.lineWidth = 1;
+          ctx.beginPath(); puntos.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+          ctx.fillStyle = color(0.28);
+          for (const [x, y] of [puntos[1], puntos[4]]) { ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 7); ctx.fill(); }
+          const cabeza = ((t * (0.045 + 0.04 * azar(k + 5)) + azar(k + 31)) % 1.15) * (ancho + 40) - 20;
+          for (let e = 0; e < 16; e++) {
+            const x = cabeza - e * 7;
+            const i = puntos.findIndex((p) => p[0] > x);
+            if (i < 1) continue;
+            const [xa, ya] = puntos[i - 1], [xb, yb] = puntos[i];
+            ctx.fillStyle = color(0.75 * (1 - e / 16) ** 2);
+            ctx.beginPath(); ctx.arc(x, ya + (yb - ya) * (x - xa) / (xb - xa), 2.2 - e * 0.08, 0, 7); ctx.fill();
+          }
+        }
+      },
+
+      // Líneas que entran revueltas por la izquierda y salen ordenadas por la derecha.
+      orden(ctx, ancho, alto, t) {
+        const lineas = 15, paso = Math.max(10, ancho / 110);
+        ctx.lineWidth = 1.2;
+        for (let k = 0; k < lineas; k++) {
+          const meta = alto * (0.14 + 0.72 * k / (lineas - 1));
+          ctx.strokeStyle = color(0.10 + 0.13 * azar(k + 4));
+          ctx.beginPath();
+          for (let x = -paso; x <= ancho + paso; x += paso) {
+            const u = x / ancho, caos = Math.max(0, 1 - u / 0.82) ** 1.7;
+            const y = meta + caos * alto * (0.30 * Math.sin(u * (7 + 6 * azar(k)) - t * (0.22 + 0.16 * azar(k + 8)) + k * 2.1)
+              + 0.16 * Math.sin(u * (15 + 5 * azar(k + 1)) + t * 0.3 + k));
+            x < 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      },
     };
 
+    const fondos = [...document.querySelectorAll('.fondo')].map((lienzo) => ({
+      lienzo, ctx: lienzo.getContext('2d'), dibujo: dibujos[lienzo.dataset.fondo], ancho: 0, alto: 0, escala: 1, t: 8, visible: false,
+    }));
+    const de = (lienzo) => fondos.find((f) => f.lienzo === lienzo);
+    const pintar = (f) => {
+      f.ctx.setTransform(f.escala, 0, 0, f.escala, 0, 0);
+      f.ctx.clearRect(0, 0, f.ancho, f.alto);
+      f.dibujo(f.ctx, f.ancho, f.alto, f.t);
+    };
+    const medidas = new ResizeObserver((cambios) => cambios.forEach(({ target }) => {
+      const f = de(target);
+      f.escala = Math.min(devicePixelRatio || 1, 2);
+      f.ancho = target.clientWidth;
+      f.alto = target.clientHeight;
+      target.width = Math.round(f.ancho * f.escala);
+      target.height = Math.round(f.alto * f.escala);
+      pintar(f);
+    }));
+    const vista = new IntersectionObserver((cambios) => cambios.forEach((e) => { de(e.target).visible = e.isIntersecting; }));
+    fondos.forEach((f) => { medidas.observe(f.lienzo); vista.observe(f.lienzo); });
+
+    let antes = 0;
     const cuadro = (ahora) => {
       requestAnimationFrame(cuadro);
-      if (ahora - antes < 32) return;                    // unas 30 imágenes por segundo bastan
+      if (ahora - antes < 32) return;                      // unas 30 imágenes por segundo bastan
       const salto = Math.min((ahora - antes) / 1000, 0.1);
       antes = ahora;
-      if (!visible || quieto.matches || pase.classList.contains('parado')) return;
-      tiempo += salto;
-      pintar();
+      if (quieto.matches || pase.classList.contains('parado')) return;
+      for (const f of fondos) if (f.visible) { f.t += salto; pintar(f); }
     };
-
-    new ResizeObserver(medir).observe(lienzo);
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(lienzo);
-    medir();
     requestAnimationFrame(cuadro);
   })();
 </script>

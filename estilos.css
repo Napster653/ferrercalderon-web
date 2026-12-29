@@ -37,7 +37,8 @@ nav a:not(.boton):hover { color: var(--acento); }
 .boton:hover { background: #7fd0de; }
 
 .portada { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(70% 60% at 60% 62%, #12323e 0, transparent 100%) no-repeat; padding: clamp(44px, 5vw, 92px) var(--lado) var(--espacio); }
-.onda { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; height: 31rem; -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / .1) 22%, #000 52%, #000 60%, rgb(0 0 0 / .45) 78%, #000), linear-gradient(transparent, #000 18%, #000 74%, transparent); mask-image: linear-gradient(90deg, rgb(0 0 0 / .1) 22%, #000 52%, #000 60%, rgb(0 0 0 / .45) 78%, #000), linear-gradient(transparent, #000 18%, #000 74%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.fondo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.onda { inset: 0 0 auto; height: 31rem; -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / .1) 22%, #000 52%, #000 60%, rgb(0 0 0 / .45) 78%, #000), linear-gradient(transparent, #000 18%, #000 74%, transparent); mask-image: linear-gradient(90deg, rgb(0 0 0 / .1) 22%, #000 52%, #000 60%, rgb(0 0 0 / .45) 78%, #000), linear-gradient(transparent, #000 18%, #000 74%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
 /* Todas las frases ocupan la misma celda: el hueco mide siempre lo que la más larga */
 .pase h1 { display: grid; cursor: pointer; }
 .frase { grid-area: 1 / 1; align-self: end; visibility: hidden; opacity: 0; transform: translateY(.18em); transition: opacity .35s, transform .35s, visibility 0s .35s; }
@@ -133,6 +134,8 @@ td .barra { margin-top: 5px; }
 .conexion { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 24px clamp(28px, 4vw, 90px); margin-top: clamp(32px, 3.4vw, 62px); padding-top: clamp(28px, 3vw, 54px); border-top: 1px solid var(--linea); }
 .conexion p { margin-top: 10px; color: #c4d0d9; max-width: 44em; }
 
+.tecnologia .fondo { -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / .75) 22%, rgb(0 0 0 / .16) 33%); mask-image: linear-gradient(90deg, rgb(0 0 0 / .75) 22%, rgb(0 0 0 / .16) 33%); }
+.soluciones, .tecnologia, .metodo { position: relative; isolation: isolate; overflow: hidden; }
 .soluciones, .tecnologia, .metodo, .contacto { padding: var(--espacio) var(--lado); border-top: 1px solid var(--linea); }
 .ruta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .ruta li { position: relative; padding: 24px 10px 0 0; }
@@ -196,6 +199,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
   .explica ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
 }
 @media (max-width: 860px) {
+  .soluciones .fondo, .metodo .fondo { opacity: .55; }
+  .tecnologia .fondo { -webkit-mask-image: none; mask-image: none; opacity: .16; }
   .perfiles { display: block; }
   .perfil { display: block; border-bottom: 1px solid var(--linea); }
   .pestana { display: flex; justify-content: space-between; width: 100%; border-top: 0; }

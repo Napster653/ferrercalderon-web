@@ -1,6 +1,6 @@
 # Marca Ferrer Calderón
 
-Imagotipo elegido el 1 de enero de 2027: la F de piezas y el nombre con la tilde en color.
+Imagotipo elegido el 1 de enero de 2027 (versión 3C): la F fina de tres piezas y el nombre con la tilde en color.
 Usar siempre estos archivos. No volver a dibujar el logo ni escribir el nombre a mano.
 
 ## Qué archivo usar

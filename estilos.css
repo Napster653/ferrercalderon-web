@@ -28,8 +28,11 @@ h3 { font-size: 1.3rem; }
 .saltar:focus { left: var(--lado); top: 12px; background: var(--acento); color: var(--fondo); padding: 8px 14px; z-index: 10; }
 
 .cabecera { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px var(--lado); background: var(--fondo); border-bottom: 1px solid var(--linea); }
-.marca { color: var(--texto); font-size: 1.3rem; text-decoration: none; }
-.marca span { display: block; margin-top: 2px; font-size: .85rem; font-weight: 400; letter-spacing: 0; color: var(--suave); }
+.marca { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
+.marca img { display: block; width: auto; }
+.marca .simbolo { height: 2.9rem; }
+.marca .nombre { height: 1.95rem; }
+.marca small { display: block; margin-top: 1px; font: 400 .85rem/1.15 var(--fina); letter-spacing: 0; color: var(--suave); }
 nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 36px); }
 nav a:not(.boton) { color: var(--texto); text-decoration: none; }
 nav a:not(.boton):hover { color: var(--acento); }
@@ -233,15 +236,24 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
   .pantalla th, .pantalla td { padding-right: 8px; }
   .mandos { gap: 3px; }
   .tramo { width: 21px; }
-  .marca { font-size: 1.15rem; white-space: nowrap; }
+  .marca { gap: .6rem; }
+  .marca .simbolo { height: 1.9rem; }
+  .marca .nombre { height: 1.6rem; }
   nav .boton { padding: 9px 14px; font-size: .95rem; }
-  .marca span, nav a:not(.boton), .op, .filtros span { display: none; }
+  .marca small, nav a:not(.boton), .op, .filtros span { display: none; }
   .metodo ol, .problemas ul { grid-template-columns: minmax(0, 1fr); }
   .ruta { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
   .registro { font-size: .78rem; padding: 14px; }
   .listado th, .listado td { padding: 12px; }
 }
-@media (max-width: 370px) { .tramo { display: none; } }
+@media (max-width: 900px) { .marca small { display: none; } }
+@media (max-width: 760px) { nav a:not(.boton) { display: none; } }
+@media (max-width: 370px) {
+  .tramo { display: none; }
+  .cabecera { gap: 10px; }
+  .marca .nombre { height: 1.35rem; }
+  nav .boton { padding: 9px 10px; font-size: .88rem; }
+}
 @media (forced-colors: active) { .tramo i { border: 1px solid; } .tramo.actual i { background: Highlight; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
